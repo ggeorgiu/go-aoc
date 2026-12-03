@@ -31,6 +31,24 @@ func ReadFileAsStringSlice(filePath string) []string {
 	return lines
 }
 
+func ReadFileAsIntSlice(filePath string) []int {
+	file := openFile(filePath)
+
+	var numbers []int
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		val := scanner.Text()
+		number, err := strconv.Atoi(val)
+		if err != nil {
+			panic(err)
+		}
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers
+}
+
 func ReadFileAsCSVLine(filePath string) []string {
 	file := openFile(filePath)
 
